@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SubtitleForge</title>
+  <meta name="description" content="Privacy-first local subtitle processing toolkit.">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 9h6M7 13h10M7 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SubtitleForge</div>
+          <div class="brand-tag">Local subtitle toolkit</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Tools">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">⌂</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="convert">
+          <span class="nav-icon">⇄</span><span>Convert</span>
+        </button>
+        <button class="nav-item" data-view="validate">
+          <span class="nav-icon">✓</span><span>Validate</span>
+        </button>
+        <button class="nav-item" data-view="timing">
+          <span class="nav-icon">⏱</span><span>Timing</span>
+        </button>
+        <button class="nav-item" data-view="cleanup">
+          <span class="nav-icon">✦</span><span>Cleanup</span>
+        </button>
+        <button class="nav-item" data-view="merge-split">
+          <span class="nav-icon">⤮</span><span>Merge / Split</span>
+        </button>
+        <button class="nav-item" data-view="batch">
+          <span class="nav-icon">▤</span><span>Batch</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="privacy-note">
+          <div class="privacy-dot"></div>
+          <div>
+            <div class="privacy-title">Privacy-first</div>
+            <div class="privacy-text">Files stay on your machine. No uploads to external servers.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle" class="topbar-subtitle">Process subtitle files locally with professional-grade tools.</p>
+        </div>
+        <div class="topbar-right">
+          <span class="status-pill" id="api-status"><span class="status-dot"></span>Checking local API...</span>
+        </div>
+      </header>
+
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Supported formats</div>
+            <div class="stat-value">SRT / VTT / ASS</div>
+            <div class="stat-meta">Parse, convert, and export with clear warnings for unsupported styling.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Workflow</div>
+            <div class="stat-value">Local-only</div>
+            <div class="stat-meta">No cloud services, no telemetry, no API keys required.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Batch mode</div>
+            <div class="stat-value">Multi-file</div>
+            <div class="stat-meta">Process many files at once and download a ZIP report.</div>
+          </div>
+        </div>
+
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Quick start</h2>
+              <p>Choose a tool to begin. Every action runs on your local SubtitleForge server.</p>
+            </div>
+            <div class="quick-actions">
+              <button class="quick-action" data-goto="convert">
+                <span class="qa-title">Convert formats</span>
+                <span class="qa-desc">SRT ↔ VTT, ASS → SRT/VTT, SRT/VTT → ASS</span>
+              </button>
+              <button class="quick-action" data-goto="validate">
+                <span class="qa-title">Validate subtitles</span>
+                <span class="qa-desc">Find timing errors, overlaps, empty cues, and formatting issues</span>
+              </button>
+              <button class="quick-action" data-goto="timing">
+                <span class="qa-title">Fix timing</span>
+                <span class="qa-desc">Apply millisecond offsets with preview before export</span>
+              </button>
+              <button class="quick-action" data-goto="cleanup">
+                <span class="qa-title">Clean subtitles</span>
+                <span class="qa-desc">Remove duplicates, normalize whitespace, renumber cues</span>
+              </button>
+              <button class="quick-action" data-goto="merge-split">
+                <span class="qa-title">Merge or split</span>
+                <span class="qa-desc">Combine files or split at timestamp boundaries</span>
+              </button>
+              <button class="quick-action" data-goto="batch">
+                <span class="qa-title">Batch process</span>
+                <span class="qa-desc">Run convert/validate/offset/clean across many files</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Limits & safety</h2>
+              <p>Built-in safeguards for local processing.</p>
+            </div>
+            <ul class="info-list">
+              <li><span class="info-k">Max file size</span><span class="info-v">5 MB per file</span></li>
+              <li><span class="info-k">Batch limit</span><span class="info-v">100 files / 50 MB total</span></li>
+              <li><span class="info-k">Encoding</span><span class="info-v">UTF-8 preferred, fallback detection with warning</span></li>
+              <li><span class="info-k">Original files</span><span class="info-v">Never modified in place by the web UI</span></li>
+              <li><span class="info-k">Network</span><span class="info-v">No external API calls</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONVERT -->
+      <section class="view" id="view-convert">
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Convert subtitle format</h2>
+              <p>Convert a single subtitle file. The original file is never modified.</p>
+            </div>
+            <form id="convert-form" class="form-stack">
+              <label class="field">
+                <span class="field-label">Subtitle file</span>
+                <div class="dropzone" id="convert-dropzone" tabindex="0">
+                  <input type="file" id="convert-file" accept=".srt,.vtt,.ass,.ssa,text/plain" hidden>
+                  <div class="dropzone-icon">↑</div>
+                  <div class="dropzone-title">Drop a subtitle file here</div>
+                  <div class="dropzone-sub">or click to browse (.srt, .vtt, .ass, .ssa)</div>
+                  <div class="dropzone-file" id="convert-file-name">No file selected</div>
+                </div>
+              </label>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Source format</span>
+                  <select id="convert-source-format" class="input">
+                    <option value="">Auto-detect</option>
+                    <option value="srt">SRT</option>
+                    <option value="vtt">WebVTT</option>
+                    <option value="ass">ASS</option>
+                    <option value="ssa">SSA</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Target format</span>
+                  <select id="convert-target-format" class="input">
+                    <option value="srt">SRT</option>
+                    <option value="vtt">WebVTT</option>
+                    <option value="ass">ASS</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="convert-preview-btn">Preview</button>
+                <button type="submit" class="btn btn-primary" id="convert-submit-btn">Convert & download</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Preview</h2>
+              <p>Preview the converted output before downloading.</p>
+            </div>
+            <div id="convert-warnings" class="warnings"></div>
+            <pre class="preview-box" id="convert-preview">No preview yet.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- VALIDATE -->
+      <section class="view" id="view-validate">
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Validate subtitle file</h2>
+              <p>Detect timing errors, malformed structure, overlaps, and readability issues.</p>
+            </div>
+            <form id="validate-form" class="form-stack">
+              <label class="field">
+                <span class="field-label">Subtitle file</span>
+                <div class="dropzone" id="validate-dropzone" tabindex="0">
+                  <input type="file" id="validate-file" accept=".srt,.vtt,.ass,.ssa,text/plain" hidden>
+                  <div class="dropzone-icon">↑</div>
+                  <div class="dropzone-title">Drop a subtitle file here</div>
+                  <div class="dropzone-sub">or click to browse</div>
+                  <div class="dropzone-file" id="validate-file-name">No file selected</div>
+                </div>
+              </label>
+              <label class="field">
+                <span class="field-label">Source format</span>
+                <select id="validate-source-format" class="input">
+                  <option value="">Auto-detect</option>
+                  <option value="srt">SRT</option>
+                  <option value="vtt">WebVTT</option>
+                  <option value="ass">ASS</option>
+                  <option value="ssa">SSA</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="validate-submit-btn">Run validation</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Validation report</h2>
+              <p>Errors indicate real problems. Warnings and info are recommendations.</p>
+            </div>
+            <div id="validate-summary" class="summary-bar"></div>
+            <div class="table-wrap">
+              <table class="data-table" id="validate-table">
+                <thead>
+                  <tr><th>Severity</th><th>Code</th><th>Cue</th><th>Message</th><th>Suggestion</th></tr>
+                </thead>
+                <tbody id="validate-tbody">
+                  <tr><td colspan="5" class="empty-row">No validation run yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMING -->
+      <section class="view" id="view-timing">
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Timing adjustment</h2>
+              <p>Shift cues by a millisecond offset. Preview before exporting.</p>
+            </div>
+            <form id="timing-form" class="form-stack">
+              <label class="field">
+                <span class="field-label">Subtitle file</span>
+                <div class="dropzone" id="timing-dropzone" tabindex="0">
+                  <input type="file" id="timing-file" accept=".srt,.vtt,.ass,.ssa,text/plain" hidden>
+                  <div class="dropzone-icon">↑</div>
+                  <div class="dropzone-title">Drop a subtitle file here</div>
+                  <div class="dropzone-sub">or click to browse</div>
+                  <div class="dropzone-file" id="timing-file-name">No file selected</div>
+                </div>
+              </label>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Offset (milliseconds)</span>
+                  <input type="number" id="timing-offset" class="input" value="0" step="100">
+                  <span class="field-hint">Use negative values to make subtitles appear earlier.</span>
+                </label>
+                <label class="field">
+                  <span class="field-label">Source format</span>
+                  <select id="timing-source-format" class="input">
+                    <option value="">Auto-detect</option>
+                    <option value="srt">SRT</option>
+                    <option value="vtt">WebVTT</option>
+                    <option value="ass">ASS</option>
+                    <option value="ssa">SSA</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="timing-preview-btn">Preview offset</button>
+                <button type="submit" class="btn btn-primary" id="timing-submit-btn">Apply & download</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Timing preview</h2>
+              <p>Shows the first cues before and after the offset.</p>
+            </div>
+            <div id="timing-warnings" class="warnings"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>#</th><th>Before start</th><th>After start</th><th>Before end</th><th>After end</th><th>Text</th></tr>
+                </thead>
+                <tbody id="timing-preview-tbody">
+                  <tr><td colspan="6" class="empty-row">No preview yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEANUP -->
+      <section class="view" id="view-cleanup">
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Cleanup subtitles</h2>
+              <p>Select cleanup operations. Preview the summary before applying.</p>
+            </div>
+            <form id="cleanup-form" class="form-stack">
+              <label class="field">
+                <span class="field-label">Subtitle file</span>
+                <div class="dropzone" id="cleanup-dropzone" tabindex="0">
+                  <input type="file" id="cleanup-file" accept=".srt,.vtt,.ass,.ssa,text/plain" hidden>
+                  <div class="dropzone-icon">↑</div>
+                  <div class="dropzone-title">Drop a subtitle file here</div>
+                  <div class="dropzone-sub">or click to browse</div>
+                  <div class="dropzone-file" id="cleanup-file-name">No file selected</div>
+                </div>
+              </label>
+              <div class="field">
+                <span class="field-label">Cleanup options</span>
+                <div class="check-grid">
+                  <label class="check"><input type="checkbox" id="clean-remove-duplicates"> <span>Remove duplicate cues</span></label>
+                  <label class="check"><input type="checkbox" id="clean-normalize-whitespace"> <span>Normalize whitespace</span></label>
+                  <label class="check"><input type="checkbox" id="clean-remove-empty"> <span>Remove empty cues</span></label>
+                  <label class="check"><input type="checkbox" id="clean-trim-text"> <span>Trim cue text</span></label>
+                  <label class="check"><input type="checkbox" id="clean-fix-numbering" checked> <span>Fix sequence numbering</span></label>
+                </div>
+                <span class="field-hint">Line endings are normalized internally. Repeated text is detected and reported (not auto-removed).</span>
+              </div>
+              <label class="field">
+                <span class="field-label">Source format</span>
+                <select id="cleanup-source-format" class="input">
+                  <option value="">Auto-detect</option>
+                  <option value="srt">SRT</option>
+                  <option value="vtt">WebVTT</option>
+                  <option value="ass">ASS</option>
+                  <option value="ssa">SSA</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cleanup-preview-btn">Preview cleanup</button>
+                <button type="submit" class="btn btn-primary" id="cleanup-submit-btn">Apply & download</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Cleanup summary</h2>
+              <p>See what will change before exporting.</p>
+            </div>
+            <div id="cleanup-summary" class="summary-bar"></div>
+            <pre class="preview-box" id="cleanup-preview">No preview yet.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- MERGE / SPLIT -->
+      <section class="view" id="view-merge-split">
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Merge subtitles</h2>
+              <p>Combine multiple subtitle files into one chronologically sorted file.</p>
+            </div>
+            <form id="merge-form" class="form-stack">
+              <label class="field">
+                <span class="field-label">Subtitle files (2 or more)</span>
+                <input type="file" id="merge-files" class="input" accept=".srt,.vtt,.ass,.ssa,text/plain" multiple>
+                <span class="field-hint" id="merge-files-hint">No files selected.</span>
+              </label>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Output format</span>
+                  <select id="merge-output-format" class="input">
+                    <option value="srt">SRT</option>
+                    <option value="vtt">WebVTT</option>
+                    <option value="ass">ASS</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Source format (optional)</span>
+                  <select id="merge-source-format" class="input">
+                    <option value="">Auto-detect per file</option>
+                    <option value="srt">SRT</option>
+                    <option value="vtt">WebVTT</option>
+                    <option value="ass">ASS</option>
+                    <option value="ssa">SSA</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="merge-submit-btn">Merge & download</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Split subtitle</h2>
+              <p>Split one subtitle file at timestamp points (milliseconds). Output is a ZIP of parts.</p>
+            </div>
+            <form id="split-form" class="form-stack">
+              <label class="field">
+                <span class="field-label">Subtitle file</span>
+                <div class="dropzone" id="split-dropzone" tabindex="0">
+                  <input type="file" id="split-file" accept=".srt,.vtt,.ass,.ssa,text/plain" hidden>
+                  <div class="dropzone-icon">↑</div>
+                  <div class="dropzone-title">Drop a subtitle file here</div>
+                  <div class="dropzone-sub">or click to browse</div>
+                  <div class="dropzone-file" id="split-file-name">No file selected</div>
+                </div>
+              </label>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Split points (ms, comma-separated)</span>
+                  <input type="text" id="split-points" class="input" placeholder="60000,120000">
+                  <span class="field-hint">Example: 60000,120000 splits at 1:00 and 2:00.</span>
+                </label>
+                <label class="field">
+                  <span class="field-label">Output format</span>
+                  <select id="split-output-format" class="input">
+                    <option value="">Same as source</option>
+                    <option value="srt">SRT</option>
+                    <option value="vtt">WebVTT</option>
+                    <option value="ass">ASS</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="split-submit-btn">Split & download ZIP</button>
+              </div>
+            </form>
+            <div id="merge-split-warnings" class="warnings"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BATCH -->
+      <section class="view" id="view-batch">
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Batch processing</h2>
+              <p>Process multiple files at once. One invalid file will not stop the rest.</p>
+            </div>
+            <form id="batch-form" class="form-stack">
+              <label class="field">
+                <span class="field-label">Subtitle files</span>
+                <input type="file" id="batch-files" class="input" accept=".srt,.vtt,.ass,.ssa,text/plain" multiple>
+                <span class="field-hint" id="batch-files-hint">No files selected.</span>
+              </label>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Operation</span>
+                  <select id="batch-operation" class="input">
+                    <option value="convert">Convert</option>
+                    <option value="validate">Validate</option>
+                    <option value="offset">Offset timing</option>
+                    <option value="clean">Clean</option>
+                  </select>
+                </label>
+                <label class="field" id="batch-target-wrap">
+                  <span class="field-label">Target format (convert)</span>
+                  <select id="batch-target-format" class="input">
+                    <option value="srt">SRT</option>
+                    <option value="vtt">WebVTT</option>
+                    <option value="ass">ASS</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row" id="batch-offset-wrap" style="display:none;">
+                <label class="field">
+                  <span class="field-label">Offset (ms)</span>
+                  <input type="number" id="batch-offset-ms" class="input" value="0" step="100">
+                </label>
+                <div class="field"></div>
+              </div>
+              <div class="field" id="batch-clean-wrap" style="display:none;">
+                <span class="field-label">Cleanup options</span>
+                <div class="check-grid">
+                  <label class="check"><input type="checkbox" id="batch-clean-duplicates"> <span>Remove duplicates</span></label>
+                  <label class="check"><input type="checkbox" id="batch-clean-whitespace"> <span>Normalize whitespace</span></label>
+                  <label class="check"><input type="checkbox" id="batch-clean-empty"> <span>Remove empty cues</span></label>
+                  <label class="check"><input type="checkbox" id="batch-clean-trim"> <span>Trim text</span></label>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="batch-submit-btn">Run batch & download ZIP</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Batch results</h2>
+              <p>Per-file results from the last batch run.</p>
+            </div>
+            <div id="batch-summary" class="summary-bar"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Status</th><th>File</th><th>Output</th><th>Message</th></tr>
+                </thead>
+                <tbody id="batch-tbody">
+                  <tr><td colspan="4" class="empty-row">No batch run yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

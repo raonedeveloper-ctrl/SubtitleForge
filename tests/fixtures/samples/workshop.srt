@@ -1,0 +1,12 @@
+1
+00:00:00,500 --> 00:00:02,800
+Welcome back to the workshop.
+
+2
+00:00:03,200 --> 00:00:06,000
+Today we're building a small
+subtitle toolkit from scratch.
+
+3
+00:00:06,400 --> 00:00:09,100
+Everything runs locally on your machine.

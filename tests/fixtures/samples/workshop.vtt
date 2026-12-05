@@ -1,0 +1,14 @@
+WEBVTT
+
+NOTE This is an original test fixture for SubtitleForge.
+
+intro
+00:00:00.500 --> 00:00:02.800 align:start
+Welcome back to the workshop.
+
+00:00:03.200 --> 00:00:06.000
+Today we're building a small
+subtitle toolkit from scratch.
+
+00:00:06.400 --> 00:00:09.100 position:50%
+Everything runs locally on your machine.
